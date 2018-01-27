@@ -20,11 +20,11 @@ If in **Linux**:
 * Latest package versions at <http://www.swi-prolog.org/build/PPA.txt> 
 * JPL is provided via package `swi-prolog-java` (interface between Java and SWI) installed. This will include library `libjpl.so` (e.g., `/usr/lib/swi-prolog/lib/amd64/libjpl.so`)
 * Extend environment variable `LD_LIBRARY_PATH` to where `libjpl.so` is located (e.g., `/usr/lib/swi-prolog/lib/amd64/` in Linux).
-```
+```shell
    export LD_LIBRARY_PATH=/usr/lib/swi-prolog/lib/amd64/:$LD_LIBRARY_PATH 
 ```
 * Extend environment variable `LD_PRELOAD` for system to pre-load `libswipl.so`:
-```
+```shell
    export LD_PRELOAD=libswipl.so:$LD_PRELOAD 
 ```
 * Presumably, no need to setup `CLASSPATH` or `SWI_HOME_DIR`.
@@ -35,7 +35,7 @@ In ECLIPSE, these environment variables should be defined in the corresponding R
 
 Make sure to
 
-```
+```xml
     <properties>
         <!-- Mochalog framework version -->
         <mochalog.version>f03a9d1</mochalog.version>
@@ -58,7 +58,7 @@ Make sure to
 
 Here is some example code of its use within a SARL agent system:
 
-```
+```java
 import io.mochalog.bridge.prolog.PrologContext
 import io.mochalog.bridge.prolog.SandboxedPrologContext
 import io.mochalog.bridge.prolog.query.Query
