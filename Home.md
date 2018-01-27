@@ -1,4 +1,4 @@
-# Using Mochalog for SWI-Prolog Capability in Java Applications 
+# Mochalog: SWI-Prolog in Java Applications 
 
 Using [Mochalog](https://github.com/ssardina/mochalog), one can make use of SWI Prolog inside Java systems.
 
