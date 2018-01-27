@@ -58,32 +58,30 @@ Make sure to
 
 Here is some example code of its use within a SARL agent system:
 
-
 ```
-#!java
+import io.mochalog.bridge.prolog.PrologContext
+import io.mochalog.bridge.prolog.SandboxedPrologContext
+import io.mochalog.bridge.prolog.query.Query
 
-		import io.mochalog.bridge.prolog.PrologContext
-		import io.mochalog.bridge.prolog.SandboxedPrologContext
-		import io.mochalog.bridge.prolog.query.Query
+// Set-up Prolog knowledgebase
+var prolog_kb : PrologContext
+val beliefSpace = String.format("swiplayer")
+prolog_kb = new SandboxedPrologContext(beliefSpace)
+prolog_kb.importFile("src/main/prolog/masssim_coordinator.pl") // newest version
 
-		// Set-up Prolog knowledgebase
-		var prolog_kb : PrologContext
-		val beliefSpace = String.format("swiplayer")
-		prolog_kb = new SandboxedPrologContext(beliefSpace)
-		prolog_kb.importFile("src/main/prolog/masssim_coordinator.pl") // newest version
+// Assert percepts in the KB
+prolog_kb.assertFirst("percepts(@A, @I, @S)", agentName, agents.get(agentName).step, percepts.toString)
 
-		// Assert percepts in the KB
-		prolog_kb.assertFirst("percepts(@A, @I, @S)", agentName, agents.get(agentName).step, percepts.toString)
+// Querying one solution - Tell the KB to process last percept
+agents.keySet().forEach([ agentName : String |
+	prolog_kb.askForSolution(Query.format("process_last_percepts(" + agentName + ")"))
+])
 
-		// Querying one solution - Tell the KB to process last percept
-		agents.keySet().forEach([ agentName : String |
-			prolog_kb.askForSolution(Query.format("process_last_percepts(" + agentName + ")"))
-		])
-		
-		// Querying all solutions - Report percepts available in the KB
-		val query = Query.format("percepts(Agent, Step, Percepts)")
-		for (solution : prolog_kb.askForAllSolutions(query))
-		{
-			System.out.format("Information for agent %s on step %d\n", solution.get("Agent").toString(),  solution.get("Step").intValue)
-		}
+// Querying all solutions - Report percepts available in the KB
+val query = Query.format("percepts(Agent, Step, Percepts)")
+for (solution : prolog_kb.askForAllSolutions(query))
+{
+	System.out.format("Information for agent %s on step %d\n", solution.get("Agent").toString(),  
+                   solution.get("Step").intValue)
+}
 ```
