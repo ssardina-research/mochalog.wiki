@@ -9,6 +9,9 @@ The main motivation behind Mochalog was in fact to make SWI Prolog available in 
 
 * [SWI Prolog](http://www.swi-prolog.org/) (>7.4.x) with [JPL](http://www.swi-prolog.org/pldoc/doc_for?object=section(%27packages/jpl.html%27)) Bidirectional interface with Java (package `swi-prolog-java` in Linux)
 * [Mochalog](https://github.com/ssardina/mochalog), a rich bidirectional interface between the Java Runtime and the SWI-Prolog interpreter inspired by JPL.
+    * Can be obtained automatically via Maven automatically from Github repository via JitPack: <https://jitpack.io/#mochalog/mochalog>.
+
+
 
 
 ## Setup
@@ -33,7 +36,7 @@ In ECLIPSE, these environment variables should be defined in the corresponding R
 	
 ## Dependency in POM file
 
-Make sure to
+Mochalog can be configured automatically in your application as dependency via JitPack:
 
 ```xml
     <properties>
@@ -42,7 +45,16 @@ Make sure to
         ...
     </properties>
 
-    <dependencies>
+    <repositories>
+        <!-- JitPack used for remote installation of dependencies from Github and Bitbucket -->
+        <repository>
+            <id>jitpack.io</id>
+            <name>JitPack Repository</name>
+            <url>https://jitpack.io</url>
+        </repository>
+   </repositories>
+
+   <dependencies>
         <!--  Mochalog interface for SWI-Prolog -->
         <dependency>
             <groupId>com.github.ssardina</groupId>
@@ -50,7 +62,7 @@ Make sure to
             <version>${mochalog.version}</version>
         </dependency>
         ...
-    </dependencies>
+   </dependencies>
 ```
 
 
