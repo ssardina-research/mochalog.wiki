@@ -26,7 +26,7 @@ If in **Linux**:
 ```shell
    export LD_LIBRARY_PATH=/usr/lib/swi-prolog/lib/amd64/:$LD_LIBRARY_PATH 
 ```
-* Extend environment variable `LD_PRELOAD` for system to pre-load `libswipl.so`:
+* Extend environment variable `LD_PRELOAD` for system to pre-load `libswipl.so` (check [this post](https://answers.ros.org/question/132411/unable-to-load-existing-owl-in-semantic-map-editor/) and [this one](https://blog.cryptomilk.org/2014/07/21/what-is-preloading/)) about library preloading):
 ```shell
    export LD_PRELOAD=libswipl.so:$LD_PRELOAD 
 ```
